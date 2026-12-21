@@ -84,76 +84,73 @@ const ExpenseReport = forwardRef(function ExpenseReport({ data }, ref) {
         fontFamily: FONT,
       }}
     >
-      {/* Header — absolute-positioned, not flex/table: the logo is pinned
-          left, the text block spans the full header width and is centered
-          against the WHOLE image (not just the leftover space next to the
-          logo). Plain left/right/textAlign is the most reliably rasterized
-          technique across export engines. */}
+      {/* Keep the title centered against the full report width; the logo is
+          positioned independently on the left. */}
       <div
         style={{
           backgroundColor: NAVY,
           width: '100%',
           height: 104,
           boxSizing: 'border-box',
-          display: 'table',
+          position: 'relative',
         }}
       >
-        {/* Logo and title are centered as a single group (table-cell +
-            inline-table, not flex) so the whitespace balances on both sides
-            of the pair. Centering the title alone against the full canvas
-            left a lopsided gap, since the logo (left-only, no mirror on the
-            right) isn't part of that math. */}
-        <div style={{ display: 'table-cell', verticalAlign: 'middle', textAlign: 'center' }}>
-          <div style={{ display: 'inline-table' }}>
-            <div style={{ display: 'table-row' }}>
-              <div style={{ display: 'table-cell', verticalAlign: 'middle' }}>
-                <div
-                  style={{
-                    width: 64,
-                    height: 64,
-                    borderRadius: 14,
-                    backgroundColor: '#FFFFFF',
-                    backgroundImage: 'url(/assets/sesi-logo.png)',
-                    backgroundSize: '48px 48px',
-                    backgroundPosition: 'center center',
-                    backgroundRepeat: 'no-repeat',
-                  }}
-                />
-              </div>
-              <div
+        <div
+          style={{
+            position: 'absolute',
+            left: 24,
+            top: 20,
+            width: 64,
+            height: 64,
+            borderRadius: 14,
+            backgroundColor: '#FFFFFF',
+            backgroundImage: 'url(/assets/sesi-logo.png)',
+            backgroundSize: '48px 48px',
+            backgroundPosition: 'center center',
+            backgroundRepeat: 'no-repeat',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'table',
+            width: '100%',
+            textAlign: 'center',
+          }}
+        >
+          <div style={{ display: 'table-cell', verticalAlign: 'middle' }}>
+            <div
+              style={{
+                display: 'inline-block',
+                textAlign: 'center',
+              }}
+            >
+              <p
                 style={{
-                  display: 'table-cell',
-                  verticalAlign: 'middle',
-                  textAlign: 'left',
-                  paddingLeft: 14,
+                  margin: 0,
+                  color: '#FFFFFF',
+                  fontWeight: 800,
+                  fontSize: 18,
+                  lineHeight: 1.3,
+                  whiteSpace: 'nowrap',
                 }}
               >
-                <p
-                  style={{
-                    margin: 0,
-                    color: '#FFFFFF',
-                    fontWeight: 800,
-                    fontSize: 18,
-                    lineHeight: 1.3,
-                    whiteSpace: 'nowrap',
-                  }}
-                >
-                  SESI GREAT SURVEY
-                  <br />
-                  PRIVATE LIMITED
-                </p>
-                <p
-                  style={{
-                    margin: 0,
-                    marginTop: 4,
-                    color: NAVY_LIGHT,
-                    fontSize: 12,
-                    whiteSpace: 'nowrap',
-                  }}
-                >
-                  Perambalur | Daily Site Expense Report
-                </p>
-              </div>
+                SESI GREAT SURVEY
+                <br />
+                PRIVATE LIMITED
+              </p>
+              <p
+                style={{
+                  margin: 0,
+                  marginTop: 4,
+                  color: NAVY_LIGHT,
+                  fontSize: 12,
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                Perambalur | Daily Site Expense Report
+              </p>
             </div>
           </div>
         </div>
