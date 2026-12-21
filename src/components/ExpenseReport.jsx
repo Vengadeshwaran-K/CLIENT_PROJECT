@@ -110,22 +110,12 @@ const ExpenseReport = forwardRef(function ExpenseReport({ data }, ref) {
                 height: 64,
                 borderRadius: 14,
                 backgroundColor: '#FFFFFF',
-                textAlign: 'center',
-                lineHeight: '64px',
-                overflow: 'hidden',
+                backgroundImage: 'url(/assets/sesi-logo.png)',
+                backgroundSize: '48px 48px',
+                backgroundPosition: 'center center',
+                backgroundRepeat: 'no-repeat',
               }}
-            >
-              <img
-                src="/assets/sesi-logo.png"
-                alt="SESI logo"
-                style={{
-                  width: 56,
-                  height: 56,
-                  objectFit: 'contain',
-                  verticalAlign: 'middle',
-                }}
-              />
-            </div>
+            />
           </div>
           <div
             style={{
@@ -191,6 +181,7 @@ const ExpenseReport = forwardRef(function ExpenseReport({ data }, ref) {
               fontSize: 14,
               fontWeight: 600,
               padding: '7px 18px',
+              whiteSpace: 'nowrap',
             }}
           >
             {workType}
