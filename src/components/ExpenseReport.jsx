@@ -121,7 +121,8 @@ const ExpenseReport = forwardRef(function ExpenseReport({ data }, ref) {
             style={{
               display: 'table-cell',
               verticalAlign: 'middle',
-              paddingLeft: 16,
+              textAlign: 'center',
+              paddingLeft: 8,
             }}
           >
             <p
