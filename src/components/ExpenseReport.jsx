@@ -84,71 +84,67 @@ const ExpenseReport = forwardRef(function ExpenseReport({ data }, ref) {
         fontFamily: FONT,
       }}
     >
-      {/* Header — table layout, not flex: html-to-image rasterizes flexbox
-          unreliably inside its SVG foreignObject on WebKit/mobile Safari,
-          but table/table-cell has always been solidly supported there. */}
+      {/* Header — absolute-positioned, not flex/table: the logo is pinned
+          left, the text block spans the full header width and is centered
+          against the WHOLE image (not just the leftover space next to the
+          logo). Plain left/right/textAlign is the most reliably rasterized
+          technique across export engines. */}
       <div
         style={{
           backgroundColor: NAVY,
-          display: 'table',
+          position: 'relative',
           width: '100%',
-          padding: '20px 24px',
+          height: 104,
           boxSizing: 'border-box',
         }}
       >
-        <div style={{ display: 'table-row' }}>
-          <div
+        <div
+          style={{
+            position: 'absolute',
+            left: 24,
+            top: 20,
+            width: 64,
+            height: 64,
+            borderRadius: 14,
+            backgroundColor: '#FFFFFF',
+            backgroundImage: 'url(/assets/sesi-logo.png)',
+            backgroundSize: '48px 48px',
+            backgroundPosition: 'center center',
+            backgroundRepeat: 'no-repeat',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            top: 24,
+            textAlign: 'center',
+          }}
+        >
+          <p
             style={{
-              display: 'table-cell',
-              verticalAlign: 'middle',
-              width: 64,
+              margin: 0,
+              color: '#FFFFFF',
+              fontWeight: 800,
+              fontSize: 18,
+              lineHeight: 1.3,
             }}
           >
-            <div
-              style={{
-                width: 64,
-                height: 64,
-                borderRadius: 14,
-                backgroundColor: '#FFFFFF',
-                backgroundImage: 'url(/assets/sesi-logo.png)',
-                backgroundSize: '48px 48px',
-                backgroundPosition: 'center center',
-                backgroundRepeat: 'no-repeat',
-              }}
-            />
-          </div>
-          <div
+            SESI GREAT SURVEY
+            <br />
+            PRIVATE LIMITED
+          </p>
+          <p
             style={{
-              display: 'table-cell',
-              verticalAlign: 'middle',
-              textAlign: 'center',
-              paddingLeft: 8,
+              margin: 0,
+              marginTop: 4,
+              color: NAVY_LIGHT,
+              fontSize: 12,
             }}
           >
-            <p
-              style={{
-                margin: 0,
-                color: '#FFFFFF',
-                fontWeight: 800,
-                fontSize: 18,
-                lineHeight: 1.3,
-              }}
-            >
-              SESI GREAT SURVEY
-              <br />
-              PRIVATE LIMITED
-            </p>
-            <p
-              style={{
-                margin: 0,
-                marginTop: 4,
-                color: NAVY_LIGHT,
-                fontSize: 12,
-              }}
-            >
-              Perambalur | Daily Site Expense Report
-            </p>
-          </div>
+            Perambalur | Daily Site Expense Report
+          </p>
         </div>
       </div>
 

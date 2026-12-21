@@ -10,13 +10,24 @@ export async function generateReportPng(node) {
     await document.fonts.ready
   }
 
-  // Let the browser finish a paint cycle before capture.
+  // Let the browser finish a paint cycle before capture, then measure the
+  // node directly beforehand. html-to-image can otherwise lock in a stale
+  // width/height (clipping the bottom of dynamically-sized content, e.g. a
+  // wrapped pill or an "Others" detail line) if it measures before layout
+  // has fully settled.
   await new Promise((resolve) => requestAnimationFrame(() => resolve()))
+  await new Promise((resolve) => requestAnimationFrame(() => resolve()))
+
+  const width = node.scrollWidth
+  const height = node.scrollHeight
 
   const blob = await toBlob(node, {
     pixelRatio: 2,
     backgroundColor: '#ffffff',
     cacheBust: true,
+    width,
+    height,
+    style: { width: `${width}px`, height: `${height}px` },
   })
 
   if (!blob) throw new Error('Could not generate report image')
