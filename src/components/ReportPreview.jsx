@@ -19,8 +19,17 @@ function ScaledReport({ data }) {
       setHeight(innerRef.current.offsetHeight * s)
     }
     recalc()
+
+    // Fallback-font metrics can measure shorter than the real webfont, so an
+    // early recalc() locks in a too-small height. Re-measure once the
+    // webfont swap settles so the fixed-height wrapper doesn't clip content.
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(recalc)
+    }
+
     const ro = new ResizeObserver(recalc)
     if (containerRef.current) ro.observe(containerRef.current)
+    if (innerRef.current) ro.observe(innerRef.current)
     return () => ro.disconnect()
   }, [data])
 

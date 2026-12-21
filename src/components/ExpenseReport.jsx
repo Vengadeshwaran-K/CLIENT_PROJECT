@@ -92,59 +92,70 @@ const ExpenseReport = forwardRef(function ExpenseReport({ data }, ref) {
       <div
         style={{
           backgroundColor: NAVY,
-          position: 'relative',
           width: '100%',
           height: 104,
           boxSizing: 'border-box',
+          display: 'table',
         }}
       >
-        <div
-          style={{
-            position: 'absolute',
-            left: 24,
-            top: 20,
-            width: 64,
-            height: 64,
-            borderRadius: 14,
-            backgroundColor: '#FFFFFF',
-            backgroundImage: 'url(/assets/sesi-logo.png)',
-            backgroundSize: '48px 48px',
-            backgroundPosition: 'center center',
-            backgroundRepeat: 'no-repeat',
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            left: 0,
-            right: 0,
-            top: 24,
-            textAlign: 'center',
-          }}
-        >
-          <p
-            style={{
-              margin: 0,
-              color: '#FFFFFF',
-              fontWeight: 800,
-              fontSize: 18,
-              lineHeight: 1.3,
-            }}
-          >
-            SESI GREAT SURVEY
-            <br />
-            PRIVATE LIMITED
-          </p>
-          <p
-            style={{
-              margin: 0,
-              marginTop: 4,
-              color: NAVY_LIGHT,
-              fontSize: 12,
-            }}
-          >
-            Perambalur | Daily Site Expense Report
-          </p>
+        {/* Logo and title are centered as a single group (table-cell +
+            inline-table, not flex) so the whitespace balances on both sides
+            of the pair. Centering the title alone against the full canvas
+            left a lopsided gap, since the logo (left-only, no mirror on the
+            right) isn't part of that math. */}
+        <div style={{ display: 'table-cell', verticalAlign: 'middle', textAlign: 'center' }}>
+          <div style={{ display: 'inline-table' }}>
+            <div style={{ display: 'table-row' }}>
+              <div style={{ display: 'table-cell', verticalAlign: 'middle' }}>
+                <div
+                  style={{
+                    width: 64,
+                    height: 64,
+                    borderRadius: 14,
+                    backgroundColor: '#FFFFFF',
+                    backgroundImage: 'url(/assets/sesi-logo.png)',
+                    backgroundSize: '48px 48px',
+                    backgroundPosition: 'center center',
+                    backgroundRepeat: 'no-repeat',
+                  }}
+                />
+              </div>
+              <div
+                style={{
+                  display: 'table-cell',
+                  verticalAlign: 'middle',
+                  textAlign: 'left',
+                  paddingLeft: 14,
+                }}
+              >
+                <p
+                  style={{
+                    margin: 0,
+                    color: '#FFFFFF',
+                    fontWeight: 800,
+                    fontSize: 18,
+                    lineHeight: 1.3,
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  SESI GREAT SURVEY
+                  <br />
+                  PRIVATE LIMITED
+                </p>
+                <p
+                  style={{
+                    margin: 0,
+                    marginTop: 4,
+                    color: NAVY_LIGHT,
+                    fontSize: 12,
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  Perambalur | Daily Site Expense Report
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
