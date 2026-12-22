@@ -113,45 +113,46 @@ const ExpenseReport = forwardRef(function ExpenseReport({ data }, ref) {
         <div
           style={{
             position: 'absolute',
-            inset: 0,
-            display: 'table',
-            width: '100%',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
             textAlign: 'center',
           }}
         >
-          <div style={{ display: 'table-cell', verticalAlign: 'middle' }}>
-            <div
+          <div
+            style={{
+              textAlign: 'center',
+            }}
+          >
+            <p
               style={{
-                display: 'inline-block',
-                textAlign: 'center',
+                margin: 0,
+                color: '#FFFFFF',
+                fontWeight: 800,
+                fontSize: 18,
+                lineHeight: 1.3,
+                whiteSpace: 'nowrap',
               }}
             >
-              <p
-                style={{
-                  margin: 0,
-                  color: '#FFFFFF',
-                  fontWeight: 800,
-                  fontSize: 18,
-                  lineHeight: 1.3,
-                  whiteSpace: 'nowrap',
-                }}
-              >
-                SESI GREAT SURVEY
-                <br />
-                PRIVATE LIMITED
-              </p>
-              <p
-                style={{
-                  margin: 0,
-                  marginTop: 4,
-                  color: NAVY_LIGHT,
-                  fontSize: 12,
-                  whiteSpace: 'nowrap',
-                }}
-              >
-                Perambalur | Daily Site Expense Report
-              </p>
-            </div>
+              SESI GREAT SURVEY
+              <br />
+              PRIVATE LIMITED
+            </p>
+            <p
+              style={{
+                margin: 0,
+                marginTop: 4,
+                color: NAVY_LIGHT,
+                fontSize: 12,
+                whiteSpace: 'nowrap',
+              }}
+            >
+              Perambalur | Daily Site Expense Report
+            </p>
           </div>
         </div>
       </div>
