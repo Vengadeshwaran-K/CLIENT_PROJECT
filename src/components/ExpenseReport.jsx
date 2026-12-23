@@ -104,7 +104,7 @@ const ExpenseReport = forwardRef(function ExpenseReport({ data }, ref) {
             height: 64,
             borderRadius: 14,
             backgroundColor: '#FFFFFF',
-            backgroundImage: 'url(/assets/sesi-logo.png)',
+            backgroundImage: 'url(/assets/sesi-logo.jpeg)',
             backgroundSize: '48px 48px',
             backgroundPosition: 'center center',
             backgroundRepeat: 'no-repeat',
